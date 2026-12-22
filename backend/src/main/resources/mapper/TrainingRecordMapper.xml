@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fitness.mapper.TrainingRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.fitness.entity.TrainingRecord">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="plan_id" property="planId"/>
+        <result column="action_id" property="actionId"/>
+        <result column="plan_action_id" property="planActionId"/>
+        <result column="schedule_id" property="scheduleId"/>
+        <result column="schedule_item_id" property="scheduleItemId"/>
+        <result column="record_date" property="recordDate"/>
+        <result column="sets" property="sets"/>
+        <result column="reps" property="reps"/>
+        <result column="weight" property="weight"/>
+        <result column="note" property="note"/>
+        <result column="deleted" property="deleted"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="BaseSelectColumns">
+        id, user_id, plan_id, action_id, plan_action_id, schedule_id, schedule_item_id, record_date, sets, reps, weight, note, deleted, create_time, update_time
+    </sql>
+
+    <select id="selectByPlanId" resultMap="BaseResultMap">
+        SELECT <include refid="BaseSelectColumns"/>
+        FROM t_training_record
+        WHERE plan_id = #{planId}
+          AND deleted = 0
+          AND (#{userId} IS NULL OR user_id = #{userId})
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectAllByUser" resultMap="BaseResultMap">
+        SELECT <include refid="BaseSelectColumns"/>
+        FROM t_training_record
+        WHERE user_id = #{userId}
+          AND deleted = 0
+        ORDER BY record_date ASC, id ASC
+    </select>
+
+    <select id="countByDate" resultType="int">
+        SELECT COUNT(1)
+        FROM t_training_record
+        WHERE user_id = #{userId}
+          AND deleted = 0
+          AND DATE(record_date) = DATE(#{date})
+    </select>
+
+</mapper>

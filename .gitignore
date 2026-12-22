@@ -1,0 +1,81 @@
+# ===== Java / Maven =====
+target/
+backend/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+backend/tmp_classes*/
+backend/apache/
+apache/
+.mvn/
+
+# ===== Node / Vite =====
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+npm-debug.log*
+yarn-error.log*
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ===== Environment / secrets =====
+.env
+.env.*
+!.env.example
+frontend/.env.development.local
+frontend/.env.local
+backend/src/main/resources/application-local.yml
+*.pem
+*.key
+*.p12
+*.jks
+
+# ===== Logs / runtime =====
+*.log
+logs/
+backend-start.err
+backend-start.log
+backend_start.err
+backend_start.log
+backend_new.log
+formal-backend.log
+formal-stage2-smoke.log
+qa-backend*.log
+qa-frontend.log
+backend_jar.err
+backend_jar.log
+test_compile.bat
+
+# ===== Local DB dumps / backups =====
+backup/
+*.sql.gz
+*.dump
+
+# ===== Python test caches =====
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ===== Generated test artifacts =====
+docs/downloads_test/
+scripts/fulltest_seed_result.json
+scripts/fulltest_*.xlsx
+scripts/fulltest_*.csv
+cp_parts_for_idea.txt
+mvn_debug_for_idea.log
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# generated export artifacts
+scripts/*.xlsx
